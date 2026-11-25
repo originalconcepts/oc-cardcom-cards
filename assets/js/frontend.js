@@ -16,7 +16,16 @@
 	var nativeSaveId = 'wc-' + gateway + '-new-payment-method';
 
 	function ensureToggle() {
-		if ( $( '.occc-save-card' ).length ) {
+		var $existing = $( '.occc-save-card' );
+		if ( $existing.length ) {
+			// A toggle is present from the PHP (gateway-description) injection. But some
+			// gateways sanitize their description with wp_kses_post (Cardcom 3.6+ does),
+			// which strips our <input> and leaves a dead switch the shopper can't turn on.
+			// If the checkbox is missing, rebuild the toggle from the localized markup
+			// (a JS string, so it is never kses-stripped). Re-runs on each updated_checkout.
+			if ( ! $existing.find( '.occc-toggle__input' ).length && window.OCCC && window.OCCC.toggleHtml ) {
+				$existing.first().replaceWith( window.OCCC.toggleHtml );
+			}
 			return;
 		}
 		if ( ! window.OCCC || ! window.OCCC.toggleHtml ) {
