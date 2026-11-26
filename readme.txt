@@ -3,7 +3,7 @@ Contributors: originalconcepts
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 0.6.1
+Stable tag: 0.6.2
 License: GPL-2.0-or-later
 
 Companion for Cardcom: a "remember my card" toggle at checkout that saves the J5 token as a reusable customer card.
@@ -16,6 +16,9 @@ plugin never turns into a saved card. Charging, J5 capture and invoicing stay wi
 Cardcom's plugin.
 
 == Changelog ==
+
+= 0.6.2 =
+* FIX: the save-card toggle could render as a dead switch that can't be turned on. Cardcom 3.6+ runs the gateway description through wp_kses_post, which strips our checkbox <input> and leaves the switch stuck off. The checkout script now detects a toggle whose input was stripped and rebuilds it from the localized markup (a JS string, never kses-sanitized); it self-heals on every checkout refresh.
 
 = 0.6.1 =
 * Sites that already ran a version below 0.6.0 need no licence key at all: they keep working in full and keep receiving updates from GitHub, as before, with no notice about a key. Only new installs need the free key.
