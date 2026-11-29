@@ -3,7 +3,7 @@
  * Plugin Name:       OC Cardcom Cards
  * Plugin URI:        https://ocpluginz.com/oc-cardcom-cards
  * Description:        Companion for the Cardcom payment gateway: adds a "remember my card" toggle at checkout and rescues the token Cardcom mints under J5 (Capture Charge) so it becomes a real saved card for the customer — the step Cardcom's own plugin skips under Operation 6. Rides on Cardcom's engine; never replaces it. Charging, J5 capture and invoicing stay with Cardcom's plugin.
- * Version:           0.6.2
+ * Version:           0.6.3
  * Author:            Original Concepts
  * Author URI:        https://originalconcepts.co.il/
  * Text Domain:       oc-cardcom-cards
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // The suite's shared admin chrome (one "OC Pluginz" menu for every OC plugin on the site); the newest bundled copy wins.
 require_once __DIR__ . '/oc-pluginz/loader.php';
 
-define( 'OCCC_VERSION', '0.6.2' );
+define( 'OCCC_VERSION', '0.6.3' );
 
 /**
  * Where a site without a licence key looks for updates: sites that ran a version

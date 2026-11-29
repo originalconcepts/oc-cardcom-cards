@@ -159,7 +159,7 @@ class OCCC_Methods {
 	}
 
 	/**
-	 * Inject a top-level gateway per saved card, ordered before the rest.
+	 * Inject a top-level gateway per saved card, placed directly before Cardcom.
 	 *
 	 * @param array $gateways Available gateways.
 	 * @return array
@@ -180,8 +180,17 @@ class OCCC_Methods {
 			$saved[ $g->id ] = $g;
 		}
 
-		// Saved cards first, then everything else (Cardcom now reads as "New credit card").
-		return $saved + $gateways;
+		// Saved cards go right before Cardcom ("New credit card"), so the card options
+		// stay together as one block and every other method (e.g. Cash) keeps its place
+		// from the admin gateway order: before the cards or after them, never between.
+		$ordered = array();
+		foreach ( $gateways as $id => $gateway ) {
+			if ( $id === $gid ) {
+				$ordered += $saved;
+			}
+			$ordered[ $id ] = $gateway;
+		}
+		return $ordered;
 	}
 
 	/**
